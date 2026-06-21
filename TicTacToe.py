@@ -22,8 +22,16 @@ def showBoard(arr):
         print("+")
 
 def userMove(arr):
-    move = int(input("Enter your move: "))
-    arr[move-1] = "O"
+    while True:
+        try:
+            move = int(input("Enter your move: "))
+            if arr[move-1] in ["O", "X"]:
+                print("Select a different tile")
+                continue
+            arr[move-1] = "O"
+            break
+        except:
+            print("Please make a valid input")
 
 def computerMove(arr):
     numbers = [item for item in arr if isinstance(item, int)]
@@ -51,7 +59,6 @@ while True:
 
     win = winChecker(arr)
         
-    
     if win == "O":
         showBoard(arr)
         print("Congratulations you won!")
@@ -60,7 +67,6 @@ while True:
             arr = [1, 2, 3, 4, "X", 6, 7, 8, 9]
             showBoard(arr)
             win = ""
-            
             continue
         break
 

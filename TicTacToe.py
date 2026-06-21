@@ -24,7 +24,6 @@ def showBoard(arr):
 def userMove(arr):
     move = int(input("Enter your move: "))
     arr[move-1] = "O"
-    print(arr)
 
 def computerMove(arr):
     numbers = [item for item in arr if isinstance(item, int)]
@@ -32,18 +31,83 @@ def computerMove(arr):
     index = arr.index(computer_move)
     arr[index] = "X"
 
-showBoard(arr)
-userMove(arr)
-computerMove(arr)
-showBoard(arr)
-userMove(arr)
-computerMove(arr)
+def winChecker(arr):
+        for a, b, c in win_condition:
+            if arr[a] == arr[b] == arr[c]:
+                if arr[a] == "O":
+                    return "O"
+                else:
+                    return "X"
+        return None
 
 win_condition = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]
 ]
 
+win = False
+showBoard(arr)
+while True:
+    userMove(arr)
 
-# if arr == win_condition:
-#     return win
-# return no win yet
+    win = winChecker(arr)
+        
+    
+    if win == "O":
+        showBoard(arr)
+        print("Congratulations you won!")
+        play_again = input("Do you want to play again? [y/n]? ")
+        if play_again == "y":
+            arr = [1, 2, 3, 4, "X", 6, 7, 8, 9]
+            showBoard(arr)
+            win = ""
+            
+            continue
+        break
+
+    if win == "X":
+        showBoard(arr)
+        print("Congratulations you lost!")
+        play_again = input("Do you want to play again? [y/n]? ")
+        if play_again == "y":
+            arr = [1, 2, 3, 4, "X", 6, 7, 8, 9]
+            showBoard(arr)
+            win = ""
+            continue
+        break
+    
+    computerMove(arr)
+    showBoard(arr)
+    
+    win = winChecker(arr)
+
+    if win == "O":
+        showBoard(arr)
+        print("Congratulations you won!")
+        play_again = input("Do you want to play again? [y/n]? ")
+        if play_again == "y":
+            arr = [1, 2, 3, 4, "X", 6, 7, 8, 9]
+            showBoard(arr)
+            win = ""
+            continue
+        break
+
+    if win == "X":
+        showBoard(arr)
+        print("Congratulations you lost!")
+        play_again = input("Do you want to play again? [y/n]? ")
+        if play_again == "y":
+            arr = [1, 2, 3, 4, "X", 6, 7, 8, 9]
+            showBoard(arr)
+            win = ""
+            continue
+        break
+
+    # Check if draw
+    if all(isinstance(item, str) for item in arr):
+        print("Its a draw!")
+        play_again = input("Do you want to play again? [y/n]? ")
+        if play_again == "y":
+            arr = [1, 2, 3, 4, "X", 6, 7, 8, 9]
+            showBoard(arr)
+            continue
+        break
